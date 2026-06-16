@@ -394,3 +394,38 @@
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .temp-big { font-size: 64px; }
 }
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+
+.brand-icon {
+  color: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 300;
+  color: #fff;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.brand-accent {
+  color: var(--brand-accent, #87CEEB);
+  font-weight: 400;
+}
+
+.brand-tag {
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  margin-top: 3px;
+}

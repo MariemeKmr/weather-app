@@ -38,6 +38,11 @@ function getSkyConfig(hour: number) {
   return { bg, orb };
 }
 
+function getAccent(hour: number): string {
+  if (hour >= 9 && hour < 17) return "#EAF6FF";
+  return "#87CEEB";
+}
+
 export default function App() {
   const [, setSearchCity] = useState("");
   const [activeCity, setActiveCity] = useState("");
@@ -63,6 +68,7 @@ export default function App() {
   const orb1Style = { background: `radial-gradient(circle, ${orb.o1} 0%, transparent 70%)` };
   const orb2Style = { background: `radial-gradient(circle, ${orb.o2} 0%, transparent 70%)` };
   const orb3Style = { background: `radial-gradient(circle, ${orb.o3} 0%, transparent 70%)` };
+  const accent = getAccent(hour);
 
   const handleSearch = (city: string) => {
     setActiveCity(city);
@@ -83,6 +89,16 @@ export default function App() {
       <div className="orb orb-3" style={orb3Style} />
 
       <div className="container">
+        <header className="brand" style={{ ["--brand-accent" as string]: accent } as React.CSSProperties}>
+          <svg className="brand-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <div>
+            <div className="brand-name">MySky<span className="brand-accent">Moment</span></div>
+            <div className="brand-tag">Votre météo en temps réel</div>
+          </div>
+        </header>
+
         <SearchBar onSearch={handleSearch} onGeolocate={handleGeolocate} />
 
         {loading && (
