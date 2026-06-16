@@ -39,8 +39,8 @@ L'interface affiche la météo en temps réel pour votre position (géolocalisat
 ## Installation
 
 ```bash
-git clone https://github.com/MariemeKmr/weather-app.git
-cd weather-app
+git clone https://github.com/MariemeKmr/MySkyMoment.git
+cd MySkyMoment
 npm install
 ```
 
@@ -72,7 +72,7 @@ npm run preview
 ## Structure du projet
 
 ```
-weather-app/
+MySkyMoment/
 ├── public/
 ├── src/
 │   ├── components/
